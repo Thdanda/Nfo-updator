@@ -1,1 +1,31 @@
-{"updated":"","schemes":[]}
+{
+ "updated": "2026-12-31T21:22+05:30",
+ "schemes": [
+  {
+   "id": "14677",
+   "name": "HDFC BSE CAPITAL MARKETS ETF",
+   "amc": "HDFC Mutual Fund",
+   "category": "Exchange Traded Funds (ETFs) - Equity ETF",
+   "type": "Open Ended",
+   "opens": "2026-12-24",
+   "minimum": "During NFO Period: Rs. 500 per application",
+   "website": "https://www.hdfcfund.com",
+   "objective": "To generate returns that are commensurate (before fees and \nexpenses) with the performance of the BSE Capital Markets Index \n(TRI), subject to tracking error",
+   "first_seen": "2026-12-31",
+   "live": true
+  },
+  {
+   "id": "14675",
+   "name": "Motilal Oswal Nifty Energy Index Fund",
+   "amc": "Motilal Oswal Mutual Fund",
+   "category": "Index Funds - Equity Funds",
+   "type": "Open Ended",
+   "opens": "2026-12-22",
+   "minimum": "Rs. 500/- and in multiples of Re. 1/- thereafter.",
+   "website": "https://www.motilaloswalmf.com",
+   "objective": "The investment objective of the scheme is to provide returns that, before expenses, correspond to the total returns of the securities as represented by Nifty Energy Index, subject to tracking error.\n\nHowever, there can be no assurance or guarantee that the investment objectives of the scheme will be achieved.",
+   "first_seen": "2026-12-31",
+   "live": true
+  }
+ ]
+}

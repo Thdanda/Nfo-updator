@@ -1,0 +1,21 @@
+{
+ "listing": {
+  "Scheme_Id": 14677,
+  "MutualFund": "HDFC Mutual Fund",
+  "SchemeName": "HDFC BSE CAPITAL MARKETS ETF",
+  "MF_Id": 9
+ },
+ "detail": {
+  "MF_Name": "HDFC Mutual Fund",
+  "Scheme_Name": "HDFC BSE CAPITAL MARKETS ETF",
+  "Scheme_Objective": "To generate returns that are commensurate (before fees and \nexpenses) with the performance of the BSE Capital Markets Index \n(TRI), subject to tracking error",
+  "SchemeType_Desc": "Open Ended",
+  "SchemeCat_Desc": "Exchange Traded Funds (ETFs) - Equity ETF",
+  "Launch_Date": "2026-12-24T00:00:00+05:30",
+  "Scheme_load": "Not Applicable",
+  "Scheme_min_amt": "During NFO Period: Rs. 500 per application",
+  "AMC_Website": "https://www.hdfcfund.com",
+  "scheme_Id": 14677,
+  "MF_Id": 9
+ }
+}
