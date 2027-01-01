@@ -1,5 +1,5 @@
 """Fetch NFOs from AMFI and merge them into nfo.json (old entries are kept)."""
-import json, os, re, time, urllib.parse, urllib.request
+import html, json, os, re, time, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 # Addresses come from GitHub Secrets, so they are not written in the repo.
@@ -37,6 +37,43 @@ def iso(text):
             pass
     return ""
 
+def key(name):
+    return re.sub(r"[^a-z0-9]", "", name.lower())
+
+def add_dates(store):
+    """Fill closing dates and upcoming offers from the second source."""
+    url = os.environ.get("API_DATES", "")
+    if not url:
+        print("API_DATES secret not set, skipping dates")
+        return
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": HEADERS["User-Agent"]})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            page = r.read().decode("utf-8", "replace")
+    except Exception as e:
+        print("Could not load dates page:", e)
+        return
+    text = lambda x: " ".join(html.unescape(re.sub(r"<[^>]+>|<!--.*?-->", " ", x, flags=re.S)).split())
+    found = 0
+    for block in re.split(r"<h3[^>]*>", page)[1:]:
+        title, _, rest = block.partition("</h3>")
+        m = re.search(r"Opens:? (\d{1,2} \w+ \d{4}) Closes:? (\d{1,2} \w+ \d{4})", text(rest))
+        if not m:
+            continue
+        found += 1
+        name, opens, closes = text(title), iso(m[1]), iso(m[2])
+        same = [s for s in store.values() if key(s["name"]) == key(name)]
+        if not same:
+            sid = "x-" + key(name)
+            store[sid] = {"id": sid, "name": name, "amc": "", "live": False}
+            same = [store[sid]]
+        for s in same:
+            s.update({k: v for k, v in (("opens", opens), ("closes", closes)) if v})
+    for sid in [i for i in store if i.startswith("x-")]:
+        if any(i != sid and key(s["name"]) == key(store[sid]["name"]) for i, s in store.items()):
+            del store[sid]
+    print("Dates found for", found, "schemes")
+
 def main():
     if not (BASE and LIST_PATH and DETAIL_PATH):
         raise SystemExit("Add the API_BASE, API_LIST and API_DETAIL secrets")
@@ -71,6 +108,8 @@ def main():
         store[sid] = {**old, **{k: v for k, v in new.items() if v}}
         store[sid].setdefault("first_seen", datetime.now(IST).date().isoformat())
         time.sleep(1)
+
+    add_dates(store)
 
     for s in store.values():
         s["live"] = s["id"] in {str(i["Scheme_Id"]) for i in items}
