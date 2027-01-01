@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T12:40+05:30",
+ "updated": "2027-01-01T13:33+05:30",
  "schemes": [
   {
    "id": "14677",
@@ -56,6 +56,22 @@
    "first_seen": "2027-01-01",
    "live": true,
    "closes": "2027-01-14"
+  },
+  {
+   "id": "x-axisniftynext50etf",
+   "name": "Axis Nifty Next 50 ETF",
+   "amc": "",
+   "live": false,
+   "opens": "2026-12-30",
+   "closes": "2026-12-30"
+  },
+  {
+   "id": "x-quantmoneymarketfund",
+   "name": "quant Money Market Fund",
+   "amc": "",
+   "live": false,
+   "opens": "2026-12-16",
+   "closes": "2026-12-30"
   }
  ]
 }
