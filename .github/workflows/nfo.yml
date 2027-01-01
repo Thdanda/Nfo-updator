@@ -19,6 +19,7 @@ jobs:
           API_BASE: ${{ secrets.API_BASE }}
           API_LIST: ${{ secrets.API_LIST }}
           API_DETAIL: ${{ secrets.API_DETAIL }}
+          API_DATES: ${{ secrets.API_DATES }}
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
