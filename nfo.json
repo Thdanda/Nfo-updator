@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T21:22+05:30",
+ "updated": "2027-01-01T08:56+05:30",
  "schemes": [
   {
    "id": "14677",
@@ -25,6 +25,32 @@
    "website": "https://www.motilaloswalmf.com",
    "objective": "The investment objective of the scheme is to provide returns that, before expenses, correspond to the total returns of the securities as represented by Nifty Energy Index, subject to tracking error.\n\nHowever, there can be no assurance or guarantee that the investment objectives of the scheme will be achieved.",
    "first_seen": "2026-12-31",
+   "live": false
+  },
+  {
+   "id": "14682",
+   "name": "Mahindra Manulife Money Market Fund",
+   "amc": "Mahindra Manulife Mutual Fund",
+   "category": "Income/Debt Oriented Schemes - Money Market Fund",
+   "type": "Open Ended",
+   "opens": "2027-01-01",
+   "minimum": "Rs. 1,000 and in multiples of Re. 1/- thereafter",
+   "website": "https://www.mahindramanulife.com",
+   "objective": "The investment objective of the Scheme is to seek to generate regular income by investing in money market instruments having residual maturity upto 1 \nyear. However, there is no assurance that the investment objective of the Scheme will be achieved. The Scheme does not guarantee/ indicate any returns.",
+   "first_seen": "2027-01-01",
+   "live": true
+  },
+  {
+   "id": "14680",
+   "name": "SBI MSCI India ETF FOF",
+   "amc": "SBI Mutual Fund",
+   "category": "Fund of Funds Scheme (Domestic) - Fund of Funds Scheme (Domestic)",
+   "type": "Open Ended",
+   "opens": "2027-01-01",
+   "minimum": "5000",
+   "website": "https://www.sbimf.com",
+   "objective": "The investment objective of the scheme is to seek to provide returns that closely correspond to returns provided by SBI MSCI India ETF.\nHowever, there is no guarantee or assurance that the investment objective of the scheme will be realised.",
+   "first_seen": "2027-01-01",
    "live": true
   }
  ]
